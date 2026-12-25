@@ -91,7 +91,9 @@
 <svelte:window onresize={() => (screen = readScreen())} />
 
 <main class="h-full overflow-y-auto bg-paper p-safe text-ink">
-	<div class="mx-auto flex min-h-full max-w-5xl flex-col px-5 pt-8 pb-6 sm:px-8 sm:pt-14 sideways:pt-8">
+	<div
+		class="mx-auto flex min-h-full max-w-5xl flex-col px-5 pt-8 pb-6 sm:px-8 sm:pt-14 sideways:pt-8"
+	>
 		<header class="max-w-xl">
 			<h1 class="font-display text-[2.5rem] leading-none font-semibold tracking-tight sm:text-6xl">
 				{APP_NAME}
@@ -109,7 +111,9 @@
 					class="group flex h-72 flex-col text-on-tile overflow-hidden rounded-2xl outline-offset-4 transition active:scale-[0.99] sm:h-[27rem] sideways:h-64"
 				>
 					<div class="px-5 pt-5 sm:px-7 sm:pt-6">
-						<h2 class="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+						<h2
+							class="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+						>
 							{title()}
 						</h2>
 						<p class="mt-0.5 text-[0.9375rem] text-on-tile/75 sm:text-base">{description()}</p>
@@ -165,7 +169,9 @@
 				{/each}
 			</dl>
 			{#if engineHud.lastError}
-				<p class="border-t border-rule py-3 text-sm text-bad">{t().lastError(engineHud.lastError)}</p>
+				<p class="border-t border-rule py-3 text-sm text-bad">
+					{t().lastError(engineHud.lastError)}
+				</p>
 			{/if}
 		</footer>
 	</div>

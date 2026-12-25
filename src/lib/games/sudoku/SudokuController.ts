@@ -260,10 +260,7 @@ export class SudokuController extends PixiController {
 
 		this.#boardSize = size;
 		this.#edges = Array.from({ length: SIZE + 1 }, (_, i) => this.snap(i * cell));
-		scene.board.position.set(
-			this.snap(x + (width - size) / 2),
-			this.snap(y + (height - size) / 2)
-		);
+		scene.board.position.set(this.snap(x + (width - size) / 2), this.snap(y + (height - size) / 2));
 		scene.board.hitArea = new Rectangle(0, 0, size, size);
 
 		const fontSize = Math.round(cell * 0.58);

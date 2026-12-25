@@ -1,7 +1,9 @@
-# Pixi Game Template
+<img src="static/favicon.svg" width="72" alt="">
 
-A small, readable starting point for games that run from one codebase on the **web, Android and iOS**.
-The menus and buttons are Svelte, the game itself is drawn by PixiJS, and Capacitor wraps the same build into native apps.
+# Polybase
+
+One codebase for apps and games on the **web, Android and iOS**: a small, readable starting point.
+Menus and pages are Svelte, games are drawn by PixiJS in 2D or 3D, and Capacitor wraps the same build into native apps.
 
 Light and dark mode, several languages, ads, one in-app purchase, layouts for phones, tablets and desktops, and two complete example games are already in place.
 
@@ -17,18 +19,50 @@ The games are examples to learn from, and each one can be deleted in three steps
 
 ## Contents
 
-1. [Quick start](#quick-start)
-2. [Start your own project](#start-your-own-project)
-3. [Add a game](#add-a-game)
-4. [Remove an example game](#remove-an-example-game)
-5. [Run on a phone](#run-on-a-phone)
-6. [Publish](#publish)
-7. [How it works](#how-it-works)
-8. [Colours, dark mode and languages](#colours-dark-mode-and-languages)
-9. [Ads](#ads)
-10. [In-app purchase](#in-app-purchase)
-11. [Notes on the toolchain](#notes-on-the-toolchain)
-12. [License](#license)
+1. [What it is for](#what-it-is-for)
+2. [How light it is](#how-light-it-is)
+3. [Quick start](#quick-start)
+4. [Start your own project](#start-your-own-project)
+5. [Add a game](#add-a-game)
+6. [Remove an example game](#remove-an-example-game)
+7. [Run on a phone](#run-on-a-phone)
+8. [Check your changes](#check-your-changes)
+9. [Publish](#publish)
+10. [How it works](#how-it-works)
+11. [Colours, dark mode and languages](#colours-dark-mode-and-languages)
+12. [Ads](#ads)
+13. [In-app purchase](#in-app-purchase)
+14. [Notes on the toolchain](#notes-on-the-toolchain)
+15. [License](#license)
+
+## What it is for
+
+Small games and apps need the same things over and over: menus, settings, languages, dark mode, a canvas that is sharp on every screen, a way into the app stores, and a way to earn money. This template has them ready and working, so you can begin with your own idea.
+
+It fits you if you like web tools and want to make puzzle, board, card, word or other casual games in 2D, or with a few 3D objects.
+
+- **Every part does what it is good at.** Menus and buttons are ordinary web pages, so text, layout and accessibility come for free. Only the game itself runs on the GPU.
+- **One codebase.** A new game or page appears on the web, on Android and on iOS at once. On a computer it runs in the browser.
+- **Apps too.** An ordinary screen is one Svelte file, for example `src/routes/about/+page.svelte`, and loads no graphics engine. Without any game, Polybase is a light base for an app.
+- **Made to be read.** There is no editor and no hidden magic, just short files with comments. What you don't need, you can delete.
+
+It is not a full game engine. There is no scene editor, physics, sound, multiplayer or saved progress. For a large 3D world, take Unity, Godot or Unreal.
+
+## How light it is
+
+| Opened first | Download, compressed |
+| --- | --- |
+| Lobby | 63 kB |
+| Sudoku | 212 kB |
+| Rubik's cube | 334 kB |
+
+- **You load what you play.** The lobby contains no PixiJS, a 2D game loads no 3D code, and the web version never fetches the ad and purchase plugins.
+- **Little code of its own.** The reusable engine is about 390 lines of TypeScript. Everything together, with both games, is about 4,100.
+- **Small app.** The iPhone app takes about 11 MB on the device, Google's ad library included.
+- **Quiet when nothing happens.** The examples draw a frame only when something has changed. For a Sudoku board nobody touches, that brought processor use down from 18% to 4% of a core.
+- **Quick to work with.** `pnpm ready` runs every check, all tests and a full build in about three seconds, and in about one second when little has changed.
+
+<sub>Measured in December 2026 with the production build. Processor use and times are from an Apple M5.</sub>
 
 ## Quick start
 
@@ -42,8 +76,11 @@ pnpm dev        # http://localhost:5173
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Development server with hot reload, also reachable from phones on the same network |
+| `pnpm ready` | Everything below up to `build` in one go. Run it before you commit |
+| `pnpm format` | Formats the code |
+| `pnpm lint` | Looks for likely mistakes |
 | `pnpm check` | Type check, including `.svelte` files |
-| `pnpm lint` | Oxlint |
+| `pnpm test` | Tests of the game rules |
 | `pnpm build` | Production build into `build/` |
 | `pnpm preview` | Serves that build locally |
 | `pnpm cap:sync` | Builds and copies the result into `android/` and `ios/` |
@@ -58,27 +95,27 @@ pnpm dev        # http://localhost:5173
    ```bash
    export APP_ID=com.acme.mygame APP_NAME="My Game" PACKAGE=my-game
 
-   git grep -lE 'com\.example\.pixigame|Pixi Game Template|pixi-game-template' -- ':!README.md' \
-     | xargs perl -pi -e 's/com\.example\.pixigame/$ENV{APP_ID}/g; s/Pixi Game Template/$ENV{APP_NAME}/g; s/pixi-game-template/$ENV{PACKAGE}/g'
+   git grep -li polybase -- ':!README.md' | xargs perl -pi -e \
+     's/(com\.example\.polybase)|(Polybase)|polybase/$1 ? $ENV{APP_ID} : $2 ? $ENV{APP_NAME} : $ENV{PACKAGE}/ge'
 
    JAVA=android/app/src/main/java
    mkdir -p "$JAVA/$(echo $APP_ID | tr . /)"
-   git mv $JAVA/com/example/pixigame/MainActivity.java "$JAVA/$(echo $APP_ID | tr . /)/"
+   git mv $JAVA/com/example/polybase/MainActivity.java "$JAVA/$(echo $APP_ID | tr . /)/"
    ```
 
 3. Check that everything still works: `pnpm check && pnpm cap:sync`.
 
 4. Choose your [colours and languages](#colours-dark-mode-and-languages).
 
-5. Replace the app icon, a cube for now:
+5. Replace the logo, a P made of game pieces for now:
 
    | Where | File |
    | --- | --- |
    | Web | `static/favicon.svg` |
    | iOS | `ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`, 1024 × 1024 pixels without transparency |
-   | Android | `mipmap-*` in `android/app/src/main/res`. In Android Studio, *New → Image Asset* makes all sizes from one picture |
+   | Android | `drawable/ic_launcher_foreground.xml` and `values/ic_launcher_background.xml` in `android/app/src/main/res`. In Android Studio, *New → Image Asset* makes both from your picture |
 
-   The launch screen is plain paper colour, so it needs no picture.
+   The launch screen needs no picture: it is plain paper colour on iOS, and Android puts your icon on it.
 
 6. Decide about [ads](#ads) and the [purchase](#in-app-purchase): put in your own IDs, or remove them.
 
@@ -230,7 +267,7 @@ That's all. It now runs on the web and in both apps, in light and dark mode and 
 
 For something bigger, follow the examples:
 
-- **Rules in their own file.** `sudokuLogic.ts` and `cubeLogic.ts` know nothing about Pixi or the screen, so they are easy to test and reuse.
+- **Rules in their own file.** `sudokuLogic.ts` and `cubeLogic.ts` know nothing about Pixi or the screen, so they are easy to test and reuse. Their tests are in the same folder.
 - **Many labels.** When the bars show more than a value or two, collect them in a `hud.svelte.ts` like Sudoku does.
 - **Battery.** By default every frame is drawn. If your game stands still most of the time, set `drawOnDemand = true` and call `this.redraw()` after each change, like both examples do.
 - **Movement and clocks.** Add a function with `app.ticker.add(...)` and remove it in `onDestroy`. Use `ticker.deltaMS` for movement and `ticker.elapsedMS` for real time.
@@ -260,9 +297,22 @@ pnpm cap:sync
 ```
 
 - **iOS** needs a Mac with Xcode. `pnpm cap:ios`, pick a simulator or your iPhone, press Run. For a real iPhone, choose your team once under *Signing & Capabilities*. Runs on iOS 16 and newer.
-- **Android** needs Android Studio with JDK 21 or newer. `pnpm cap:android`, pick a device, press Run. Meant for Android 8 and newer. The Android app has not been built and tried yet since the last round of changes; the iOS app has, in the simulator.
+- **Android** needs Android Studio with JDK 21 or newer. `pnpm cap:android`, pick a device, press Run. Meant for Android 8 and newer. So far the Android app has been tried on a Samsung phone with Android 17, the iOS app in the simulator.
 
 Commit the `android/` and `ios/` folders: they are ordinary projects that you may edit. The web files copied into them are ignored by git.
+
+## Check your changes
+
+`pnpm ready` checks format, likely mistakes and types, runs the tests and makes a build. Vite+ remembers which files each step has read, and skips the steps whose files have not changed. If it complains about the format, run `pnpm format`.
+
+**Tests** sit next to the code they check, like `sudokuLogic.test.ts`. They cover the rules of both games and the `EventBus`. `vp test watch` repeats them while you type.
+
+**On GitHub** two workflows run by themselves:
+
+- `check.yml` does the same as `pnpm ready` for every push to `main` and every pull request.
+- `android.yml` builds the Android app when the native project or the packages change. The finished `.apk` can be downloaded from the run's page, so you can try it on a phone without Android Studio. You can also start it by hand under *Actions*.
+
+To do without them, delete `.github/workflows`.
 
 ## Publish
 
@@ -274,13 +324,15 @@ Commit the `android/` and `ios/` folders: they are ordinary projects that you ma
 - [ ] Your own ad IDs, or no ads ([Ads](#ads))
 - [ ] The product in both stores, or no purchase ([In-app purchase](#in-app-purchase))
 - [ ] The version number: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in Xcode, `versionName` and `versionCode` in `android/app/build.gradle`
-- [ ] `pnpm check && pnpm lint && pnpm cap:sync`
+- [ ] `pnpm ready && pnpm cap:sync`
+- [ ] The licenses: the build collects those of the bundled packages in `build/licenses.md`, which is also part of the apps. Link to `/licenses.md` from your credits or settings
 - [ ] iOS: *Product → Archive* in Xcode, then upload
 - [ ] Android: *Build → Generate Signed App Bundle* in Android Studio, then upload the `.aab`. Keep the signing key out of the repository; `*.jks` and `*.keystore` are ignored.
 
 ## How it works
 
 ```
+.github/workflows/           checks on GitHub
 src/
   app.css                    colours for light and dark, safe-area helpers, the `sideways` variant
   routes/
@@ -401,6 +453,9 @@ Things that differ from older tutorials:
 - **`#lib`, not `$lib`.** The alias is defined under `imports` in `package.json`.
 - **Strict TypeScript.** `tsconfig.json` adds the checks that `strict` leaves out. It has no `strict`, because that is the default since TypeScript 7.
 - **Vite+.** `vp` is the command behind `pnpm dev`, `build` and `lint`. `pnpm-workspace.yaml` points every package that needs `vite` to the Vite+ core, so there is only one Vite.
+- **Lint without type information.** Rules that need types can't read Svelte projects yet ([vite-plus#3476](https://github.com/voidzero-dev/vite-plus/issues/3476)). `pnpm check` finds type errors in all files.
+- **New versions wait a day.** pnpm refuses packages younger than 24 hours, because most hacked releases are found by then. Exceptions are listed in `pnpm-workspace.yaml`.
+- **"Packages awaiting approval"** after an install is about optional instructions for AI assistants that PixiJS ships. You can ignore it, or decide with `pnpm approve`.
 - **`@pixi/3d`** is the package for PixiJS 8. The older `pixi3d` stops at PixiJS 7.
 - **Capacitor's `SystemBars`** replaces the status bar plugin. It also provides the safe-area sizes on Android, where `env()` is unreliable.
 - **A Pixi workaround.** `PixiController` binds an empty texture to texture units 16 and up, which silences warnings on some Android GPUs in Pixi 8.24 ([pixijs#12499](https://github.com/pixijs/pixijs/issues/12499)).

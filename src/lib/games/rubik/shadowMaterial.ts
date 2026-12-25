@@ -55,12 +55,17 @@ const glsl = /* glsl */ `
 
 const FIELDS = ['Centre', 'X', 'Y', 'Z'] as const;
 const boxFields = (box: string) => FIELDS.map((field) => box + field);
-const boxCall = (box: string) => boxFields(box).map((field) => `material.${field}`).join(', ');
+const boxCall = (box: string) =>
+	boxFields(box)
+		.map((field) => `material.${field}`)
+		.join(', ');
 
 const softShadowBit: ShaderBit = {
 	name: 'softBoxShadow',
 	bindings: {
-		material: Object.fromEntries([...boxFields('a'), ...boxFields('b')].map((f) => [f, 'vec3<f32>' as const]))
+		material: Object.fromEntries(
+			[...boxFields('a'), ...boxFields('b')].map((f) => [f, 'vec3<f32>' as const])
+		)
 	},
 	gpu: {
 		header: wgsl,

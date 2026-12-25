@@ -29,9 +29,42 @@ export default defineConfig({
 		host: true
 	},
 	build: {
-		target: 'es2022'
+		target: 'es2022',
+		// Most licenses ask apps to pass on their text: this collects those of the bundled packages.
+		license: { fileName: 'licenses.md' }
 	},
 	lint: {
 		ignorePatterns: ['build/**', '.svelte-kit/**', 'android/**', 'ios/**']
+	},
+	fmt: {
+		ignorePatterns: [
+			'build/**',
+			'.svelte-kit/**',
+			'android/**',
+			'ios/**',
+			'pnpm-lock.yaml',
+			'**/*.md'
+		],
+		useTabs: true,
+		singleQuote: true,
+		trailingComma: 'none',
+		sortPackageJson: false
+	},
+	test: {
+		include: ['src/**/*.test.ts']
+	},
+	run: {
+		tasks: {
+			// `pnpm ready`: everything that should pass before a commit. Vite+ remembers which files
+			// each step has read and replays the steps whose files have not changed.
+			verify: [
+				'svelte-kit sync',
+				'vp fmt --check',
+				'vp lint',
+				'svelte-check --tsconfig ./tsconfig.json',
+				'vp test',
+				'vp build'
+			]
+		}
 	}
 });

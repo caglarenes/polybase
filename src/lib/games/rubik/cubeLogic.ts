@@ -213,7 +213,9 @@ export class CubeModel {
 
 	/** Solved when every sticker still faces its own side (centres may spin in place). */
 	isSolved(): boolean {
-		return this.cubies.every((c) => c.stickers.every((s) => sameVec(mulVec(c.rot, s.normal), s.normal)));
+		return this.cubies.every((c) =>
+			c.stickers.every((s) => sameVec(mulVec(c.rot, s.normal), s.normal))
+		);
 	}
 }
 

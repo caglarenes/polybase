@@ -92,8 +92,7 @@ function slab(axis: Axis, from: number, to: number, turn: Quat): Box {
 	return box;
 }
 
-const easeInOutCubic = (t: number): number =>
-	t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const easeInOutCubic = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
  * 3x3x3 Rubik's cube rendered with @pixi/3d inside a regular PixiJS v8 Application.
@@ -140,7 +139,7 @@ export class RubikController extends PixiController {
 		const view = new View3D({ resolution: 'inherit' });
 		// The view gets a parent of its own, so the blur can draw it apart from the stage.
 		const world = new Container({ children: [view] });
-		const blur = new MotionBlur(app.renderer, world);
+		const blur = new MotionBlur(app.renderer, world, view.camera);
 		app.stage.addChild(world, blur.picture);
 
 		// The look of the lobby cover: matt colours, close to flat. Ambient light gives every side 60%
@@ -309,7 +308,9 @@ export class RubikController extends PixiController {
 		view.camera.position.set(tx + dx, ty + dy, tz + dz);
 		view.camera.lookAt({ x: tx, y: ty, z: tz });
 		const pixelsPerUnit =
-			this.playfield.height / 2 / (this.#distance * hand.zoom * Math.tan((CAMERA_FOV * Math.PI) / 360));
+			this.playfield.height /
+			2 /
+			(this.#distance * hand.zoom * Math.tan((CAMERA_FOV * Math.PI) / 360));
 		hand.radius = 1.8 * pixelsPerUnit;
 		this.redraw();
 	}

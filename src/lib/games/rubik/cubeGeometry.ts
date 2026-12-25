@@ -15,7 +15,10 @@ export function roundedCube(size: number, radius: number, steps = 4): Geometry3D
 	const half = size / 2;
 	const inner = half - radius;
 	// Grid lines of one side: close together over the two rounded edges, none on the flat part.
-	const arc = Array.from({ length: steps + 1 }, (_, i) => Math.tan(((i / steps) * Math.PI) / 4) * radius);
+	const arc = Array.from(
+		{ length: steps + 1 },
+		(_, i) => Math.tan(((i / steps) * Math.PI) / 4) * radius
+	);
 	const lines = [...arc.map((a) => -inner - a).reverse(), ...arc.map((a) => inner + a)];
 	const n = lines.length;
 
@@ -46,7 +49,12 @@ export function roundedCube(size: number, radius: number, steps = 4): Geometry3D
 }
 
 /** A thin square with rounded corners, lying in the XY plane with its face towards +Z. */
-export function roundedPlate(size: number, radius: number, thickness: number, steps = 6): Geometry3D {
+export function roundedPlate(
+	size: number,
+	radius: number,
+	thickness: number,
+	steps = 6
+): Geometry3D {
 	const inner = size / 2 - radius;
 	const outline = [
 		[1, 1],

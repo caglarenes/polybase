@@ -25,7 +25,8 @@ export const t = messages(
 		removeAdsOwned: 'Ads are removed. Thank you!',
 		restore: 'Restore purchase',
 		restoreNothing: 'No earlier purchase found.',
-		purchaseFailed: 'The purchase did not go through. If you were charged, choose Restore purchase.',
+		purchaseFailed:
+			'The purchase did not go through. If you were charged, choose Restore purchase.',
 
 		platform: 'Platform',
 		resolution: 'Resolution',

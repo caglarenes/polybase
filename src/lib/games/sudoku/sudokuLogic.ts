@@ -11,8 +11,7 @@ const ALL_DIGITS = 0b11_1111_1110; // bits 1..9
 
 export const rowOf = (i: number): number => Math.floor(i / SIZE);
 export const colOf = (i: number): number => i % SIZE;
-export const boxOf = (i: number): number =>
-	Math.floor(rowOf(i) / 3) * 3 + Math.floor(colOf(i) / 3);
+export const boxOf = (i: number): number => Math.floor(rowOf(i) / 3) * 3 + Math.floor(colOf(i) / 3);
 
 function popcount(mask: number): number {
 	let n = 0;

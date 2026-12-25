@@ -1,7 +1,17 @@
+import type { Camera3D } from '@pixi/3d';
 import { Container, RenderTexture, Sprite, type Renderer } from 'pixi.js';
 
-/** In-between positions drawn per frame. More is smoother and slower. */
-const SAMPLES = 5;
+/**
+ * One in-between position each, and where in the pixel it is drawn. More are smoother and slower.
+ * No two share a row or a column, so their average has smooth edges without any multisampling.
+ */
+const SAMPLES = [
+	[-0.4, -0.4],
+	[-0.2, 0],
+	[0, 0.4],
+	[0.2, -0.2],
+	[0.4, 0.2]
+] as const;
 
 /**
  * Motion blur for things that move inside a scene: draws the in-between positions of one frame and
@@ -18,6 +28,7 @@ export class MotionBlur {
 
 	readonly #renderer: Renderer;
 	readonly #scene: Container;
+	readonly #camera: Camera3D;
 	/** One in-between position, and the average so far. */
 	readonly #sample: RenderTexture;
 	readonly #average: RenderTexture;
@@ -26,13 +37,14 @@ export class MotionBlur {
 	#stillMs = 16;
 	#blurredMs = 16;
 
-	constructor(renderer: Renderer, scene: Container) {
+	constructor(renderer: Renderer, scene: Container, camera: Camera3D) {
 		this.#renderer = renderer;
 		this.#scene = scene;
+		this.#camera = camera;
 		const { width, height } = renderer.screen;
 		const size = { width, height, resolution: renderer.resolution, dynamic: true };
-		// Multisampled like the canvas, or the edges of the still parts would turn jagged.
-		this.#sample = RenderTexture.create({ ...size, antialias: true });
+		// Not multisampled like the canvas: on a phone that took 130 MB more, and longer to draw.
+		this.#sample = RenderTexture.create(size);
 		this.#average = RenderTexture.create(size);
 		this.#layer = new Sprite(this.#sample);
 		this.picture = new Sprite({ texture: this.#average, visible: false, eventMode: 'none' });
@@ -50,13 +62,21 @@ export class MotionBlur {
 		this.#scene.visible = true;
 		// On the canvas' own background, so soft shadows blend exactly as they do on the screen.
 		const clearColor = this.#renderer.background.colorRgba;
-		for (let i = 1; i <= SAMPLES; i++) {
-			pose(i / SAMPLES);
+		for (const [index, [x, y]] of SAMPLES.entries()) {
+			const i = index + 1;
+			pose(i / SAMPLES.length);
+			this.#camera.jitter.set(x, y);
 			this.#renderer.render({ container: this.#scene, target: this.#sample, clearColor });
 			// The i-th layer at 1/i opacity makes every layer count the same.
 			this.#layer.alpha = 1 / i;
-			this.#renderer.render({ container: this.#layer, target: this.#average, clear: i === 1, clearColor });
+			this.#renderer.render({
+				container: this.#layer,
+				target: this.#average,
+				clear: i === 1,
+				clearColor
+			});
 		}
+		this.#camera.jitter.set(0, 0);
 		this.#scene.visible = false;
 		this.picture.visible = true;
 	}

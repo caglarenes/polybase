@@ -1,0 +1,48 @@
+# Builds the Android app when something changes that could break it. The .apk can be downloaded from
+# the run's page and installed on a phone.
+name: Android
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        'android/**',
+        'capacitor.config.ts',
+        'package.json',
+        'pnpm-lock.yaml',
+        '.github/workflows/android.yml'
+      ]
+  pull_request:
+    paths:
+      [
+        'android/**',
+        'capacitor.config.ts',
+        'package.json',
+        'pnpm-lock.yaml',
+        '.github/workflows/android.yml'
+      ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.23.2
+        with:
+          cache: true
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: vp build
+      - run: vp exec cap sync android
+      - run: ./gradlew assembleDebug
+        working-directory: android
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: android-debug-app
+          path: android/app/build/outputs/apk/debug/app-debug.apk

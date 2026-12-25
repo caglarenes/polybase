@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-	appId: 'com.example.pixigame',
-	appName: 'Pixi Game Template',
+	appId: 'com.example.polybase',
+	appName: 'Polybase',
 	// SvelteKit + adapter-static output (SPA fallback page: build/index.html)
 	webDir: 'build',
 	ios: {

@@ -1,13 +1,13 @@
 {
-  "originHash" : "83bef2583abeacd7f78e7c9ead00f1a8bab738ed0f1d019e3314b60c49c68ef8",
+  "originHash" : "ded174a8cd3eda70f9c2fb58d0fbae5ff3548de622c11443fd3b59e087b015cf",
   "pins" : [
     {
       "identity" : "engine",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/webview-native-ui/engine.git",
       "state" : {
-        "revision" : "d3b951e088f517fef98634f44916f0343b92826e",
-        "version" : "1.2.3"
+        "revision" : "11f8edcbd2267b84e0ac3e2d82901aabf4ed595a",
+        "version" : "1.3.0"
       }
     },
     {

@@ -70,7 +70,13 @@
 	<ellipse cx="8" cy="188" rx="236" ry="66" fill="#15171c" opacity="0.13" />
 	{#each cubies as cubie, i (i)}
 		{#each cubie.faces as face, k (k)}
-			<polygon points={face.body} fill="#15171c" stroke="#15171c" stroke-width="4" stroke-linejoin="round" />
+			<polygon
+				points={face.body}
+				fill="#15171c"
+				stroke="#15171c"
+				stroke-width="4"
+				stroke-linejoin="round"
+			/>
 			{#if face.sticker}
 				<polygon
 					points={face.sticker.points}

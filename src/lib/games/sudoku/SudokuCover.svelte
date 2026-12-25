@@ -23,7 +23,18 @@
 		0, 0, 0, 0, 8, 0, 0, 7, 9
 	];
 	/** Digits the player has written, by cell. */
-	const written: Record<number, number> = { 2: 4, 3: 6, 5: 8, 10: 7, 11: 2, 18: 1, 28: 5, 29: 9, 37: 2, 40: 5 };
+	const written: Record<number, number> = {
+		2: 4,
+		3: 6,
+		5: 8,
+		10: 7,
+		11: 2,
+		18: 1,
+		28: 5,
+		29: 9,
+		37: 2,
+		40: 5
+	};
 	const selected = 40;
 
 	const project = createProjection(-24, 52);
@@ -39,7 +50,9 @@
 	};
 	const h = SIZE / 2;
 	const side = (x1: number, z1: number, x2: number, z2: number) =>
-		[corner(x1, 0, z1), corner(x2, 0, z2), corner(x2, -DEPTH, z2), corner(x1, -DEPTH, z1)].join(' ');
+		[corner(x1, 0, z1), corner(x2, 0, z2), corner(x2, -DEPTH, z2), corner(x1, -DEPTH, z1)].join(
+			' '
+		);
 
 	const cells = clues.map((clue, i) => ({
 		x: colOf(i) * CELL - h,
@@ -83,7 +96,16 @@
 				stroke-width={box ? 4 : 1.5}
 			/>
 		{/each}
-		<rect x={-h} y={-h} width={SIZE} height={SIZE} fill="none" stroke="#15171c" stroke-width="5" stroke-linejoin="round" />
+		<rect
+			x={-h}
+			y={-h}
+			width={SIZE}
+			height={SIZE}
+			fill="none"
+			stroke="#15171c"
+			stroke-width="5"
+			stroke-linejoin="round"
+		/>
 		<g font-size="29" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">
 			{#each cells as cell, i (i)}
 				{#if cell.digit}
@@ -91,8 +113,10 @@
 						x={cell.x + CELL / 2}
 						y={cell.y + CELL / 2 + 10}
 						font-weight={cell.clue ? 700 : 500}
-						fill={i === selected ? colors.onSelected : cell.clue ? colors.given : colors.entered}>{cell.digit}</text
+						fill={i === selected ? colors.onSelected : cell.clue ? colors.given : colors.entered}
 					>
+						{cell.digit}
+					</text>
 				{/if}
 			{/each}
 		</g>
@@ -100,7 +124,12 @@
 
 	<!-- The pencil, pointing at the digit it has just written. -->
 	<g transform="translate(15 13) rotate(33)">
-		<path d="M10 22 L52 10 H262 V30 H52 Z" fill="#15171c" opacity="0.16" transform="translate(-2 9)" />
+		<path
+			d="M10 22 L52 10 H262 V30 H52 Z"
+			fill="#15171c"
+			opacity="0.16"
+			transform="translate(-2 9)"
+		/>
 		<g stroke="#15171c" stroke-width="3" stroke-linejoin="round">
 			<path d="M0 12 L44 0 V24 Z" fill="#f3d3a4" />
 			<path d="M44 0 H214 V24 H44 Z" fill="#ffb81f" />

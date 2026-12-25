@@ -2,7 +2,7 @@
  * Small settings kept between visits. Without storage (private mode) they last until reload.
  * Not for saved games: a phone that runs out of space may clear this. See "How it works" in README.
  */
-const PREFIX = 'pixi-game-template:';
+const PREFIX = 'polybase:';
 
 export function readSetting(key: string): string | null {
 	try {
