@@ -1,0 +1,20 @@
+{
+	// SvelteKit's base: esnext, bundler resolution, verbatimModuleSyntax, isolatedModules, skipLibCheck.
+	"extends": "$app/tsconfig",
+	// `strict` is TypeScript 7's default; these are the checks on top of it.
+	"compilerOptions": {
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		// Only syntax that disappears when the types are stripped: no enums, no parameter properties.
+		"erasableSyntaxOnly": true
+	},
+	// TypeScript 7 checks .svelte files through this mapper (used by svelte-check).
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+	"include": ["src", "vite.config.ts", "capacitor.config.ts"]
+}

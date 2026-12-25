@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pixi Game Template</string>
+    <string name="title_activity_main">Pixi Game Template</string>
+    <string name="package_name">com.example.pixigame</string>
+    <string name="custom_url_scheme">com.example.pixigame</string>
+    <!-- Google's sample AdMob app ID (test ads only) -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

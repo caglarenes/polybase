@@ -1,0 +1,43 @@
+{
+  "identifier" : "7C1D9A52",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "5F2B8E17",
+      "localizations" : [
+        {
+          "description" : "No ads between games, and hints are free.",
+          "displayName" : "Remove ads",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Oyun aralarında reklam çıkmaz, ipuçları ücretsiz olur.",
+          "displayName" : "Reklamları kaldır",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "remove_ads",
+      "referenceName" : "Remove ads",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+	"name": "pixi-game-template",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@12.30.1",
+	"engines": {
+		"node": ">=24.11"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vp dev",
+		"build": "vp build",
+		"preview": "vp preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"lint": "vp lint",
+		"cap:sync": "vp build && cap sync",
+		"cap:android": "cap open android",
+		"cap:ios": "cap open ios"
+	},
+	"dependencies": {
+		"@capacitor-community/admob": "^9.1.2",
+		"@capacitor/android": "^9.2.1",
+		"@capacitor/app": "^9.0.3",
+		"@capacitor/core": "^9.2.1",
+		"@capacitor/haptics": "^9.0.0",
+		"@capacitor/ios": "^9.2.1",
+		"@capgo/native-purchases": "^9.0.1",
+		"@pixi/3d": "^0.2.1",
+		"pixi.js": "8.24.0"
+	},
+	"devDependencies": {
+		"@capacitor/cli": "^9.2.1",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.1.2",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+		"vite-plus": "1.12.0"
+	}
+}

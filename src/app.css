@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+/* A phone held sideways: too little height to stack the HUD above and below a game. */
+@custom-variant sideways (@media (orientation: landscape) and (max-height: 540px));
+
+/* `dark:` follows the player's choice, not only the device. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Dark mode redefines the first group below. PAPER in src/lib/engine/theme.ts repeats --color-paper. */
+@theme {
+	--color-paper: #f5f5f2;
+	--color-surface: #fdfdfb;
+	--color-ink: #15171c;
+	--color-ink-soft: #5b5f69;
+	--color-rule: #d9dad5;
+	--color-bad: #c8321f;
+
+	/* Text on a game's own colour, which is the same in both modes. */
+	--color-on-tile: #15171c;
+	--font-display: ui-serif, 'New York', 'Iowan Old Style', Georgia, 'Noto Serif', serif;
+}
+
+/* src/app.html sets data-theme before the first paint, src/routes/+layout.svelte keeps it current. */
+:root {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--color-paper: #15171c;
+	--color-surface: #22252d;
+	--color-ink: #f2f2ee;
+	--color-ink-soft: #a4a8b3;
+	--color-rule: #343843;
+	--color-bad: #ffa192;
+}
+
+/*
+ * Safe-area insets.
+ * Capacitor's SystemBars plugin (insetsHandling: 'css') injects --safe-area-inset-* on Android
+ * WebViews where env() is unreliable; everywhere else we fall back to env(), which needs
+ * viewport-fit=cover in app.html.
+ */
+:root {
+	--safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+	--safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+	--safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+	--safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
+@utility p-safe {
+	padding-top: var(--safe-top);
+	padding-right: var(--safe-right);
+	padding-bottom: var(--safe-bottom);
+	padding-left: var(--safe-left);
+}
+
+@utility pt-safe {
+	padding-top: var(--safe-top);
+}
+
+@utility pb-safe {
+	padding-bottom: var(--safe-bottom);
+}
+
+@utility px-safe {
+	padding-left: var(--safe-left);
+	padding-right: var(--safe-right);
+}
+
+@layer base {
+	html,
+	body {
+		-webkit-tap-highlight-color: transparent;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
+}
